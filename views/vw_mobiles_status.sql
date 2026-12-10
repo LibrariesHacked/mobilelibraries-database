@@ -2,7 +2,7 @@ create or replace view vw_mobiles_status as
 with stops as (
 	select id, name, arrival, departure, mobile_id
 	from vw_stops_timetable
-	where arrival::date = (now() at time zone 'Europe/London')::date
+	where visit = (now() at time zone 'Europe/London')::date
 )
 select 
 	st.mobile_id,

@@ -11,10 +11,9 @@ create table route_stop (
 	constraint ck_routestop_day check (day in ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'))
 );
 
-create unique index idx_routestop_routeid_stopid_day_arrival on route_stop (route_id, stop_id, day, arrival);
 create index idx_routestop_routeid_stopid on route_stop (route_id, stop_id);
 create index idx_routestop_stopid on route_stop (stop_id);
 create index idx_routestop_day on route_stop (day);
 create index idx_routestop_arrival on route_stop (arrival);
 create index idx_routestop_departure on route_stop (departure);
-cluster route_stop using idx_routestop_routeid_stopid_day_arrival;
+cluster route_stop using pk_routestop_routeid_stopid_day_arrival;

@@ -22,4 +22,4 @@ return query
     order by r.mobile_id, st_distance(st_transform(s.geom, 27700), search_point) asc;
 end;
 $$
-language plpgsql;
+language plpgsql stable parallel safe;

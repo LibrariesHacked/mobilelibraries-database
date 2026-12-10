@@ -5,6 +5,5 @@ create table route_schedule (
 	constraint fk_routeschedule_routeid foreign key (route_id) references route(id)
 );
 
-create unique index idx_routeschedule_routeid_visit on route_schedule (route_id, visit);
 create index idx_routeschedule_visit on route_schedule (visit);
-cluster route_schedule using idx_routeschedule_routeid_visit;
+cluster route_schedule using pk_routeschedule_routeid_visit;

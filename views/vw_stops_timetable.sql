@@ -6,7 +6,8 @@ select
      r.id as route_id,
      rstop.day,
      (rs.visit + rstop.arrival) as arrival,
-     (rs.visit + rstop.departure) as departure
+     (rs.visit + rstop.departure) as departure,
+     rs.visit
 from stop s
 join route_stop rstop on rstop.stop_id = s.id
 join route r on r.id = rstop.route_id

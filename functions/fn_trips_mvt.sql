@@ -14,4 +14,4 @@ from (
 return tile;
 end;
 $$
-language plpgsql;
+language plpgsql stable parallel safe;

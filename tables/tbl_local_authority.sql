@@ -14,7 +14,5 @@ create table local_authority (
 	constraint ck_localauthority_code check (code ~ '^[ELMNSW][0-9]{8}$')
 );
 
-create unique index idx_localauthority_id on local_authority (id);
-create unique index idx_localauthority_code on local_authority (code);
 create index idx_localauthority_name on local_authority (name);
-cluster local_authority using idx_localauthority_id;
+cluster local_authority using pk_localauthority_id;

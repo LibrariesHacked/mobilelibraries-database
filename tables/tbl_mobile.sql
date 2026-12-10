@@ -7,6 +7,5 @@ create table mobile (
 	constraint fk_mobile_localauthorityid foreign key (local_authority_id) references local_authority (id)
 );
 
-create unique index idx_mobile_id on mobile (id);
 create index idx_mobile_localauthorityid on mobile (local_authority_id);
-cluster mobile using idx_mobile_id;
+cluster mobile using pk_mobile_id;

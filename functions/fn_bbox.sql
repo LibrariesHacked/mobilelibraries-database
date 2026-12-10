@@ -13,4 +13,4 @@ begin
     3857);
 end;
 $$
-language plpgsql;
+language plpgsql immutable parallel safe;

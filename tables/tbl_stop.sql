@@ -12,8 +12,9 @@ create table stop (
 
 select addgeometrycolumn ('public', 'stop', 'geom', 4326, 'POINT', 2);
 
-create unique index idx_stop_id on stop (id);
 create unique index idx_stop_id_name on stop (id, name);
+create index idx_stop_name on stop (name);
 create index idx_stop_geom on stop using gist (geom);
+create index idx_stop_geom_27700 on stop using gist (st_transform(geom, 27700));
 create index idx_stop_type on stop (type);
-cluster stop using idx_stop_id;
+cluster stop using pk_stop_id;

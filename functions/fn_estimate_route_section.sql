@@ -51,4 +51,4 @@ begin
     return ST_Segmentize(line_substring, section_length);
 end;
 $$
-language plpgsql;
+language plpgsql stable parallel safe;

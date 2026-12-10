@@ -20,4 +20,4 @@ begin
     return ST_LineInterpolatePoint(trip, segment_fraction);
 end;
 $$
-language plpgsql;
+language plpgsql stable parallel safe;

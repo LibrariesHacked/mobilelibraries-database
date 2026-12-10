@@ -4,5 +4,4 @@ create table updates (
 	constraint pk_updates_type primary key (type)
 );
 
-create unique index idx_updates_type_updated on updates (type, updated);
-cluster updates using idx_updates_type_updated;
+cluster updates using pk_updates_type;
