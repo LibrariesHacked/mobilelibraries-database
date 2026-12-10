@@ -13,3 +13,5 @@ truncate table route_stop, trip, route_schedule, mobile_location, route, stop, m
 \i 'load.sql';
 
 commit;
+
+vacuum analyze;

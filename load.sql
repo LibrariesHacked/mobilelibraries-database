@@ -44,6 +44,12 @@ select fn_load_stops_staging(local_authority_name := 'Bedford');
 \copy trip_staging from 'data/routes/bedford_routes.csv' csv header;
 select fn_load_trips_staging(local_authority_name := 'Bedford');
 
+-- load Birmingham
+\copy stop_staging from 'data/birmingham.csv' csv header;
+select fn_load_stops_staging(local_authority_name := 'Birmingham');
+\copy trip_staging from 'data/routes/birmingham_routes.csv' csv header;
+select fn_load_trips_staging(local_authority_name := 'Birmingham');
+
 -- load Cambridgeshire
 \copy stop_staging from 'data/cambridgeshire.csv' csv header;
 select fn_load_stops_staging(local_authority_name := 'Cambridgeshire');
@@ -152,6 +158,12 @@ select fn_load_stops_staging(local_authority_name := 'Lancashire');
 \copy trip_staging from 'data/routes/lancashire_routes.csv' csv header;
 select fn_load_trips_staging(local_authority_name := 'Lancashire');
 
+-- load Leicester
+\copy stop_staging from 'data/leicester.csv' csv header;
+select fn_load_stops_staging(local_authority_name := 'Leicester');
+\copy trip_staging from 'data/routes/leicester_routes.csv' csv header;
+select fn_load_trips_staging(local_authority_name := 'Leicester');
+
 -- load Leicestershire
 \copy stop_staging from 'data/leicestershire.csv' csv header;
 select fn_load_stops_staging(local_authority_name := 'Leicestershire');
@@ -236,6 +248,12 @@ select fn_load_stops_staging(local_authority_name := 'Perth and Kinross');
 \copy trip_staging from 'data/routes/perth_and_kinross_routes.csv' csv header;
 select fn_load_trips_staging(local_authority_name := 'Perth and Kinross');
 
+-- load Peterborough
+\copy stop_staging from 'data/peterborough.csv' csv header;
+select fn_load_stops_staging(local_authority_name := 'Peterborough');
+\copy trip_staging from 'data/routes/peterborough_routes.csv' csv header;
+select fn_load_trips_staging(local_authority_name := 'Peterborough');
+
 -- load Portsmouth
 \copy stop_staging from 'data/portsmouth.csv' csv header;
 select fn_load_stops_staging(local_authority_name := 'Portsmouth');
@@ -296,6 +314,12 @@ select fn_load_stops_staging(local_authority_name := 'The Scottish Borders');
 \copy trip_staging from 'data/routes/the_scottish_borders_routes.csv' csv header;
 select fn_load_trips_staging(local_authority_name := 'The Scottish Borders');
 
+-- load Walsall
+\copy stop_staging from 'data/walsall.csv' csv header;
+select fn_load_stops_staging(local_authority_name := 'Walsall');
+\copy trip_staging from 'data/routes/walsall_routes.csv' csv header;
+select fn_load_trips_staging(local_authority_name := 'Walsall');
+
 -- load Warwickshire
 \copy stop_staging from 'data/warwickshire.csv' csv header;
 select fn_load_stops_staging(local_authority_name := 'Warwickshire');
@@ -329,4 +353,4 @@ select fn_load_trips_staging(local_authority_name := 'York');
 -- update schedule and location estimates
 select fn_updates();
 
-vacuum analyze;
+analyze;

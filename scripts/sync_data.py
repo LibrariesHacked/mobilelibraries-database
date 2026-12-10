@@ -285,7 +285,7 @@ def generate_load_sql(synced_datasets):
     lines.append("-- update schedule and location estimates")
     lines.append("select fn_updates();")
     lines.append("")
-    lines.append("vacuum analyze;")
+    lines.append("analyze;")
     lines.append("")
 
     with open(LOAD_SQL, 'w', encoding='utf-8') as f:
@@ -313,6 +313,8 @@ truncate table route_stop, trip, route_schedule, mobile_location, route, stop, m
 \\i 'load.sql';
 
 commit;
+
+vacuum analyze;
 """
     with open(UPDATE_SQL, 'w', encoding='utf-8') as f:
         f.write(content)
